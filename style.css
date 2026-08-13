@@ -1,0 +1,1209 @@
+/* ==========================================================================
+   우주 구구단 원정대 - Premium Style Sheet
+   ========================================================================== */
+
+:root {
+  --primary-font: 'Jua', 'Nanum Gothic', 'Outfit', sans-serif;
+  
+  /* 테마 컬러 (네온 & 스페이스) */
+  --space-bg: linear-gradient(135deg, #070913 0%, #0d1127 50%, #1b113a 100%);
+  --panel-bg: rgba(13, 17, 39, 0.85);
+  --panel-border: rgba(0, 240, 255, 0.2);
+  --panel-glow: rgba(0, 240, 255, 0.12);
+
+  --neon-cyan: #00f0ff;
+  --neon-pink: #ff007f;
+  --neon-purple: #b600ff;
+  --neon-yellow: #ffdf00;
+  --neon-green: #39ff14;
+  --neon-orange: #ff5f00;
+
+  --color-white: #ffffff;
+  --color-gray: #cbd5e1; /* 더 밝은 톤으로 가시성/대비 상향 */
+
+  /* 구구단 단별 3D 입체 및 네온 색상 */
+  --dan-2-color: #ff3366;
+  --dan-3-color: #ff9933;
+  --dan-4-color: #ffcc00;
+  --dan-5-color: #33cc66;
+  --dan-6-color: #3399ff;
+  --dan-7-color: #9933ff;
+  --dan-8-color: #ff33cc;
+  --dan-9-color: #00ffcc;
+}
+
+/* 기본 리셋 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: var(--primary-font);
+  background: var(--space-bg);
+  color: var(--color-white);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 10px;
+}
+
+/* 캔버스 배경 이펙트 */
+#particleCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 메인 대시보드 크래프트 (컨테이너) */
+.space-app-container {
+  width: 100%;
+  max-width: 980px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 28px;
+  border: 2px solid var(--panel-border);
+  box-shadow: 0 0 30px var(--panel-glow), inset 0 0 20px rgba(0, 240, 255, 0.05);
+  z-index: 20;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. 우주선 헤더 조종석 */
+.cockpit-header {
+  display: grid;
+  grid-template-columns: 240px 1fr 200px;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 2px solid rgba(0, 240, 255, 0.15);
+  background: rgba(5, 7, 20, 0.6);
+  position: relative;
+}
+
+/* 대원 프로필 */
+.ranger-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-glow {
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 240, 255, 0.1);
+  border: 2px solid var(--neon-cyan);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.avatar-emoji {
+  font-size: 1.8rem;
+}
+
+.ranger-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ranger-rank {
+  font-size: 0.8rem;
+  color: var(--color-gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ranger-name {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.2rem;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* 로고 에어리어 */
+.glow-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.ship-emoji {
+  font-size: 2.2rem;
+  animation: float-emoji 2.5s infinite ease-in-out;
+}
+
+.glow-logo h1 {
+  font-family: 'Jua', sans-serif;
+  font-size: 2.3rem;
+  background: linear-gradient(to right, #ffffff, var(--neon-cyan), #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+  letter-spacing: 1px;
+}
+
+/* 헤더 라이트 컨트롤 */
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.neon-control-btn {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--neon-pink);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-family: var(--primary-font);
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--neon-pink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 10px rgba(255, 0, 127, 0.15);
+}
+
+.neon-control-btn:hover {
+  background: var(--neon-pink);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.45);
+}
+
+.neon-control-btn.muted {
+  border-color: var(--color-gray);
+  color: var(--color-gray);
+  box-shadow: none;
+}
+
+.neon-control-btn.muted:hover {
+  background: var(--color-gray);
+  color: #000;
+}
+
+/* 2. 네비게이션 탭 (3D 우주선 빔 디자인) */
+.space-nav {
+  display: flex;
+  background: rgba(5, 7, 20, 0.8);
+  padding: 10px 20px 0 20px;
+  gap: 15px;
+  justify-content: center;
+  border-bottom: 2px solid rgba(0, 240, 255, 0.08);
+}
+
+.space-tab {
+  flex: 1;
+  max-width: 240px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  padding: 16px 10px;
+  font-family: 'Jua', sans-serif;
+  font-size: 1.25rem;
+  color: var(--color-gray);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.25s ease;
+  outline: none;
+  overflow: hidden;
+}
+
+.space-tab:hover {
+  background: rgba(0, 240, 255, 0.05);
+  color: #fff;
+  border-color: rgba(0, 240, 255, 0.2);
+  border-bottom: none;
+}
+
+.space-tab.active {
+  background: rgba(13, 17, 39, 0.95);
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan) var(--neon-cyan) transparent var(--neon-cyan);
+  box-shadow: 0 -8px 20px rgba(0, 240, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.tab-glow-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  transition: background-color 0.2s;
+}
+
+.space-tab.active .tab-glow-border {
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+}
+
+/* 3. 메인 콘텐츠 스크린 */
+.cockpit-screen {
+  padding: 30px 24px;
+  min-height: 520px;
+}
+
+.tab-content {
+  display: none;
+  animation: screen-boot 0.5s ease-out forwards;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.tab-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.tab-heading h2 {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.9rem;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+  margin-bottom: 6px;
+}
+
+.tab-heading p {
+  font-size: 1.1rem;
+  color: var(--color-gray);
+}
+
+/* 2단 ~ 9단 원형 포탈 다이얼 */
+.portal-dial {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.dan-dial-btn {
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  font-family: 'Jua', sans-serif;
+  font-size: 1.9rem; /* 가로 배열을 위한 크기 최적화 */
+  color: #fff;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: row; /* 가로(옆)로 배치하여 줄바꿈 차단 */
+  justify-content: center;
+  align-items: center; /* 수평 정렬 */
+  gap: 1px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.08);
+}
+
+.dan-dial-btn::after {
+  content: "단";
+  font-size: 1.05rem; /* 숫자와 조화로운 크기로 세팅 */
+  font-weight: bold;
+  font-family: var(--primary-font);
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+  margin-left: 1px; /* 옆으로 붙을 때의 미세 여백 */
+  margin-top: 3px; /* 글자 Baseline 맞추기용 높이 정렬 */
+}
+
+.dan-dial-btn:hover {
+  transform: scale(1.1) translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* 3D 궤도 다이얼 색상 테마 적용 */
+.dan-dial-btn[data-dan="2"].active { border-color: var(--dan-2-color); box-shadow: 0 0 15px rgba(255, 51, 102, 0.5), inset 0 0 10px rgba(255, 51, 102, 0.2); color: var(--dan-2-color); }
+.dan-dial-btn[data-dan="3"].active { border-color: var(--dan-3-color); box-shadow: 0 0 15px rgba(255, 153, 51, 0.5), inset 0 0 10px rgba(255, 153, 51, 0.2); color: var(--dan-3-color); }
+.dan-dial-btn[data-dan="4"].active { border-color: var(--dan-4-color); box-shadow: 0 0 15px rgba(255, 204, 0, 0.5), inset 0 0 10px rgba(255, 204, 0, 0.2); color: var(--dan-4-color); }
+.dan-dial-btn[data-dan="5"].active { border-color: var(--dan-5-color); box-shadow: 0 0 15px rgba(51, 204, 102, 0.5), inset 0 0 10px rgba(51, 204, 102, 0.2); color: var(--dan-5-color); }
+.dan-dial-btn[data-dan="6"].active { border-color: var(--dan-6-color); box-shadow: 0 0 15px rgba(51, 153, 255, 0.5), inset 0 0 10px rgba(51, 153, 255, 0.2); color: var(--dan-6-color); }
+.dan-dial-btn[data-dan="7"].active { border-color: var(--dan-7-color); box-shadow: 0 0 15px rgba(153, 33, 255, 0.5), inset 0 0 10px rgba(153, 33, 255, 0.2); color: var(--dan-7-color); }
+.dan-dial-btn[data-dan="8"].active { border-color: var(--dan-8-color); box-shadow: 0 0 15px rgba(255, 51, 204, 0.5), inset 0 0 10px rgba(255, 51, 204, 0.2); color: var(--dan-8-color); }
+.dan-dial-btn[data-dan="9"].active { border-color: var(--dan-9-color); box-shadow: 0 0 15px rgba(0, 255, 204, 0.5), inset 0 0 10px rgba(0, 255, 204, 0.2); color: var(--dan-9-color); }
+
+.dan-dial-btn.active::after {
+  color: #fff;
+}
+
+/* 홀로그램 공부판 (밝은 테마로 개편하여 우주 배경과 극적인 분리 제공) */
+.hologram-board {
+  background: rgba(255, 255, 255, 0.94); /* 불투명한 흰색으로 밝은 면 분리 */
+  border-radius: 24px;
+  padding: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  position: relative;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.hologram-border-glow {
+  position: absolute;
+  top: -1px; left: -1px; right: -1px; bottom: -1px;
+  border-radius: 24px;
+  border: 2px solid transparent;
+  pointer-events: none;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  transition: all 0.5s ease;
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.06);
+}
+
+.hologram-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.glow-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan);
+  animation: pulse-glow 1.5s infinite;
+}
+
+.selected-dan-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.75rem;
+  color: #1e293b; /* 어두운 슬레이트 색상으로 변경 */
+}
+
+/* 사이버 네온 발광 버튼 (밝은 백그라운드용) */
+.cyber-btn-glow {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 1px solid #0f172a;
+  border-radius: 30px;
+  padding: 10px 22px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+  transition: all 0.2s ease;
+}
+
+.cyber-btn-text {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.1rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cyber-btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(15, 23, 42, 0.25);
+  background: #334155;
+}
+
+.cyber-btn-glow:active {
+  transform: translateY(1px);
+}
+
+/* 3D 홀로그램 카드 그리드 */
+.cards-grid-3d {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gugudan-card-3d {
+  background: #ffffff; /* 하얀색 입체 카드 */
+  border: 2px solid #e2e8f0; /* 밝은 카드 테두리 */
+  border-radius: 20px;
+  padding: 30px 15px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.gugudan-card-3d::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.gugudan-card-3d:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.card-formula-3d {
+  font-family: var(--primary-font);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #334155; /* 어두운 색으로 가독성 확보 */
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.card-result-3d {
+  font-family: 'Jua', sans-serif;
+  font-size: 2.8rem;
+  color: var(--neon-cyan);
+  text-shadow: none; /* 흰색 바탕이므로 네온 쉐도우는 삭제하여 깔끔하게 처리 */
+  display: block;
+}
+
+
+/* ==========================================================================
+   4. 퀴즈왕 섹션 스타일
+   ========================================================================== */
+
+.quiz-screen {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.quiz-screen.active {
+  display: block;
+}
+
+/* 퀴즈 대기화면 배너 */
+.quiz-hero-banner {
+  text-align: center;
+  padding: 30px 20px;
+  background: radial-gradient(circle, rgba(182, 0, 255, 0.15) 0%, transparent 80%);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.monster-emoji {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 12px;
+  animation: bounce-monster 3s infinite ease-in-out;
+}
+
+.quiz-hero-banner h2 {
+  font-family: 'Jua', sans-serif;
+  font-size: 2.2rem;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(182, 0, 255, 0.4);
+  margin-bottom: 6px;
+}
+
+.quiz-hero-banner p {
+  font-size: 1.15rem;
+  color: var(--color-gray);
+}
+
+/* 사이버 패널 디자인 */
+.cyber-panel {
+  background: rgba(10, 14, 35, 0.65);
+  border: 1px solid rgba(0, 240, 255, 0.12);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cyber-panel h3 {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.35rem;
+  color: var(--neon-cyan);
+  margin-bottom: 18px;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+/* 3D 난이도 선택 버튼 */
+.diff-3d-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.diff-3d-btn {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.diff-3d-btn:hover {
+  border-color: rgba(0, 240, 255, 0.3);
+  background: rgba(0, 240, 255, 0.03);
+}
+
+.diff-3d-btn.active {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.diff-icon {
+  font-size: 2.2rem;
+}
+
+.diff-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.diff-lbl {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.diff-info {
+  font-size: 0.8rem;
+  color: var(--color-gray);
+  margin-top: 2px;
+}
+
+/* 퀴즈 단 범위 3D 버튼화 */
+.range-grid-3d {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.range-btn-3d {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 6px;
+  cursor: pointer;
+  font-family: 'Jua', sans-serif;
+  font-size: 1.25rem;
+  color: #fff;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.range-btn-3d:hover {
+  border-color: rgba(0, 240, 255, 0.2);
+}
+
+.range-btn-3d.active {
+  background: var(--neon-purple);
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 12px rgba(182, 0, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.range-controls-3d {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cyber-mini-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-gray);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-family: var(--primary-font);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cyber-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* 프리미엄 런쳐 버튼 (3D 발사대) */
+.launch-btn-3d {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 35px auto 0 auto;
+  background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-purple) 100%);
+  border: none;
+  border-bottom: 5px solid rgba(0, 0, 0, 0.35);
+  border-radius: 35px;
+  padding: 16px 24px;
+  font-family: 'Jua', sans-serif;
+  font-size: 1.55rem;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(255, 0, 127, 0.35);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.launch-btn-3d:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 0 35px rgba(255, 0, 127, 0.55);
+}
+
+.launch-btn-3d:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+/* 퀴즈 진행화면 */
+.cockpit-status-bar {
+  display: grid;
+  grid-template-columns: 1fr 180px 140px;
+  gap: 20px;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 18px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 25px;
+}
+
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--color-gray);
+  margin-bottom: 6px;
+}
+
+.gauge-percent {
+  font-weight: bold;
+  color: var(--neon-cyan);
+}
+
+.cyber-gauge {
+  background: rgba(255, 255, 255, 0.05);
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cyber-gauge-fill {
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  height: 100%;
+  border-radius: 6px;
+  box-shadow: 0 0 10px var(--neon-cyan);
+  transition: width 0.3s ease;
+}
+
+.hearts-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hearts-lbl, .score-lbl {
+  font-size: 0.8rem;
+  color: var(--color-gray);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.hearts-row {
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.score-cyber-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.score-val {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--neon-yellow);
+  text-shadow: 0 0 10px rgba(255, 223, 0, 0.4);
+}
+
+/* 홀로그램 퀴즈 디스플레이 */
+.hologram-quiz-display {
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.07) 0%, rgba(0, 0, 0, 0.7) 100%);
+  border: 2px solid rgba(0, 240, 255, 0.25);
+  border-radius: 24px;
+  padding: 55px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 25px;
+  box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.1), 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+/* 홀로그램 레이저 모서리 장식 */
+.corner-laser {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--neon-cyan);
+  border-style: solid;
+}
+.top-left { top: 12px; left: 12px; border-width: 3px 0 0 3px; }
+.top-right { top: 12px; right: 12px; border-width: 3px 3px 0 0; }
+.bottom-left { bottom: 12px; left: 12px; border-width: 0 0 3px 3px; }
+.bottom-right { bottom: 12px; right: 12px; border-width: 0 3px 3px 0; }
+
+.quiz-scanner {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 6px;
+  background: linear-gradient(180deg, var(--neon-cyan), transparent);
+  box-shadow: 0 0 12px var(--neon-cyan);
+  animation: scan 4s linear infinite;
+  opacity: 0.6;
+}
+
+.quiz-equation {
+  font-family: 'Jua', sans-serif;
+  font-size: 3.7rem;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.quiz-equation span.blank {
+  display: inline-block;
+  min-width: 80px;
+  border-bottom: 5px dashed var(--neon-pink);
+  color: var(--neon-pink);
+  text-shadow: 0 0 10px var(--neon-pink);
+  margin: 0 12px;
+  animation: blink 1s infinite alternate;
+}
+
+/* 3D 네온 객관식 보기 그리드 */
+.options-grid-3d {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.option-btn-3d {
+  background: rgba(5, 7, 20, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 22px;
+  font-family: 'Jua', sans-serif;
+  font-size: 2.1rem;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.15s ease;
+}
+
+.option-btn-3d:hover {
+  transform: translateY(-4px);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 14px 25px rgba(0, 240, 255, 0.15);
+}
+
+.option-btn-3d:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 피드백 네온 메시지 */
+.quiz-feedback-neon {
+  margin-top: 25px;
+  text-align: center;
+  min-height: 60px;
+  font-family: 'Jua', sans-serif;
+  font-size: 1.8rem;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  text-shadow: 0 0 10px cubic-bezier(0.1,0.5,0.9,0.5);
+}
+
+.quiz-feedback-neon.show {
+  opacity: 1;
+}
+
+.quiz-feedback-neon.correct {
+  color: var(--neon-green);
+  text-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+}
+
+.quiz-feedback-neon.incorrect {
+  color: var(--neon-pink);
+  text-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+}
+
+/* 퀴즈 결과 화면 */
+.cyber-result-panel {
+  background: rgba(10, 14, 35, 0.85);
+  border: 2px solid rgba(182, 0, 255, 0.3);
+  border-radius: 28px;
+  padding: 45px 25px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(182, 0, 255, 0.15);
+}
+
+.result-badge-anim {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.badge-glow-circle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(182, 0, 255, 0.15);
+  border: 2px dashed var(--neon-purple);
+  animation: rotate 10s linear infinite;
+}
+
+.result-badge-emoji {
+  font-size: 4.5rem;
+  z-index: 5;
+  animation: bounce-monster 2s infinite ease-in-out;
+}
+
+.cyber-result-panel h2 {
+  font-family: 'Jua', sans-serif;
+  font-size: 2.1rem;
+  color: #fff;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.result-stats-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 400px;
+  margin: 0 auto 25px auto;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-gray);
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.stat-value strong {
+  font-size: 1.8rem;
+  color: var(--neon-cyan);
+}
+
+.space-sticker-reward {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 223, 0, 0.3);
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 450px;
+  margin: 0 auto 35px auto;
+}
+
+.space-sticker-reward h3 {
+  font-family: 'Jua', sans-serif;
+  color: var(--neon-yellow);
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  text-shadow: 0 0 8px rgba(255, 223, 0, 0.3);
+}
+
+.sticker-shelf {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 2.8rem;
+}
+
+.sticker-glow-item {
+  animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  filter: drop-shadow(0 0 8px rgba(255,223,0,0.5));
+}
+
+.result-actions-3d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+
+/* ==========================================================================
+   5. 워프 매트릭스 표 스타일
+   ========================================================================== */
+
+.matrix-wrapper {
+  overflow-x: auto;
+  background: rgba(5, 8, 24, 0.8);
+  border-radius: 24px;
+  padding: 20px;
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  box-shadow: inset 0 0 25px rgba(0, 240, 255, 0.05);
+  position: relative;
+}
+
+.matrix-glow-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(0,240,255,0.02) 0%, transparent 80%);
+}
+
+.warp-matrix-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 8px;
+  font-family: 'Jua', sans-serif;
+}
+
+.warp-matrix-table th, .warp-matrix-table td {
+  border-radius: 12px;
+  text-align: center;
+  padding: 14px 8px;
+  font-size: 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.warp-matrix-table th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-gray);
+  font-weight: normal;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.warp-matrix-table th.matrix-corner {
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--neon-cyan);
+  border-color: rgba(0, 240, 255, 0.2);
+}
+
+.warp-matrix-table thead th:not(.matrix-corner) {
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+/* 각 단별 헤더 하이라이트 배경색 */
+.warp-matrix-table thead th:nth-child(2) { border-color: rgba(255, 51, 102, 0.3); }
+.warp-matrix-table thead th:nth-child(3) { border-color: rgba(255, 153, 51, 0.3); }
+.warp-matrix-table thead th:nth-child(4) { border-color: rgba(255, 204, 0, 0.3); }
+.warp-matrix-table thead th:nth-child(5) { border-color: rgba(51, 204, 102, 0.3); }
+.warp-matrix-table thead th:nth-child(6) { border-color: rgba(51, 153, 255, 0.3); }
+.warp-matrix-table thead th:nth-child(7) { border-color: rgba(153, 33, 255, 0.3); }
+.warp-matrix-table thead th:nth-child(8) { border-color: rgba(255, 51, 204, 0.3); }
+.warp-matrix-table thead th:nth-child(9) { border-color: rgba(0, 255, 204, 0.3); }
+
+/* 행 헤더 */
+.warp-matrix-table tbody td:first-child {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-weight: bold;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 일반 좌표 셀 */
+.warp-matrix-table tbody td:not(:first-child) {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* 좌표 마우스 호버 */
+.warp-matrix-table tbody td:not(:first-child):hover {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.05);
+  z-index: 10;
+}
+
+/* 하이라이트 상태 */
+.warp-matrix-table td.highlight-line {
+  background-color: rgba(0, 240, 255, 0.04) !important;
+  border-color: rgba(0, 240, 255, 0.15) !important;
+}
+
+.warp-matrix-table td.highlight-active {
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%) !important;
+  color: white !important;
+  border-color: var(--neon-cyan) !important;
+  font-size: 1.4rem;
+  box-shadow: 0 0 15px var(--neon-cyan) !important;
+  text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+/* 6. 조종석 푸터 */
+.cockpit-footer {
+  text-align: center;
+  padding: 16px;
+  color: var(--color-gray);
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(5, 7, 20, 0.8);
+  letter-spacing: 1px;
+}
+
+
+/* ==========================================================================
+   애니메이션 키프레임 (Animations)
+   ========================================================================== */
+
+@keyframes screen-boot {
+  from { opacity: 0; transform: scale(0.98) translateY(10px); filter: brightness(0.5); }
+  to { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); opacity: 0.9; }
+  50% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.5); opacity: 1; }
+}
+
+@keyframes scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+@keyframes blink {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@keyframes float-emoji {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(5deg); }
+}
+
+@keyframes bounce-monster {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  85% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+
+/* ==========================================================================
+   반응형 모바일 설계 (Responsive)
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .cockpit-header {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 15px;
+  }
+  .header-center {
+    grid-column: span 2;
+    order: -1;
+  }
+  
+  .portal-dial {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .cards-grid-3d {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .cockpit-status-bar {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .score-cyber-box {
+    align-items: center;
+  }
+  
+  .diff-3d-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .portal-dial {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .cards-grid-3d {
+    grid-template-columns: 1fr;
+  }
+  
+  .range-grid-3d {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .options-grid-3d {
+    grid-template-columns: 1fr;
+  }
+  
+  .warp-matrix-table th, .warp-matrix-table td {
+    padding: 8px 4px;
+    font-size: 1rem;
+  }
+}

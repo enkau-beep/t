@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우주 구구단 원정대 🧑‍🚀🚀</title>
+  <!-- Google Fonts: Gaegu & Jua & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 별빛 우주 배경 이펙트 캔버스 -->
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="space-app-container">
+    <!-- 사이버 펑크 / 우주선 조종석 대시보드 헤더 -->
+    <header class="cockpit-header">
+      <div class="header-left">
+        <div class="ranger-profile">
+          <div class="avatar-glow">
+            <span class="avatar-emoji">🧑‍🚀</span>
+          </div>
+          <div class="ranger-info">
+            <span class="ranger-rank">구구단 탐험대원</span>
+            <span class="ranger-name" id="rangerNameText">우주 히어로</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="glow-logo">
+          <span class="ship-emoji">🚀</span>
+          <h1>우주 구구단 원정대</h1>
+          <span class="ship-emoji">📡</span>
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <!-- 오디오 및 뮤트 컨트롤 -->
+        <button id="soundToggleBtn" class="neon-control-btn" title="사운드 온/오프">
+          <span class="btn-icon">🔊</span>
+          <span class="btn-text">SOUND ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3D 네비게이션 탭 -->
+    <nav class="space-nav">
+      <button class="space-tab active" data-tab="study">
+        <span class="tab-glow-border"></span>
+        <span class="tab-text">🛸 차원 공부방</span>
+      </button>
+      <button class="space-tab" data-tab="quiz">
+        <span class="tab-glow-border"></span>
+        <span class="tab-text">👾 행성 퀴즈왕</span>
+      </button>
+      <button class="space-tab" data-tab="grid">
+        <span class="tab-glow-border"></span>
+        <span class="tab-text">🌀 워프 매트릭스</span>
+      </button>
+    </nav>
+
+    <!-- 메인 대시보드 스크린 -->
+    <main class="cockpit-screen">
+      
+      <!-- 1. 차원 공부방 (Study Section) -->
+      <section id="study" class="tab-content active">
+        <div class="tab-heading">
+          <h2>워프할 구구단 차원을 선택하세요!</h2>
+          <p>각 숫자를 누르면 해당 차원으로 우주선이 워프합니다.</p>
+        </div>
+        
+        <!-- 우주선 차원 포탈 다이얼 (단 선택기) -->
+        <div class="portal-dial">
+          <!-- 2단부터 9단까지 JS로 생성 -->
+        </div>
+
+        <!-- 3D 학습 보드 -->
+        <div class="hologram-board">
+          <div class="hologram-border-glow"></div>
+          <div class="board-header">
+            <div class="hologram-title">
+              <span class="glow-dot"></span>
+              <span class="selected-dan-title">2단 홀로그램 가동</span>
+            </div>
+            <button id="readAllBtn" class="cyber-btn-glow">
+              <span class="cyber-btn-text">🔊 차원 연속 재생</span>
+            </button>
+          </div>
+          
+          <div class="cards-grid-3d" id="studyCardsGrid">
+            <!-- 구구단 카드들 JS로 생성 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 행성 퀴즈왕 (Quiz Section) -->
+      <section id="quiz" class="tab-content">
+        <!-- 퀴즈 시작 화면 -->
+        <div id="quizStartScreen" class="quiz-screen active">
+          <div class="quiz-hero-banner">
+            <div class="meteor-decor"></div>
+            <span class="monster-emoji">👾</span>
+            <h2>외계 몬스터를 격퇴하라!</h2>
+            <p>구구단 미사일을 발사하여 우주 평화를 지켜주세요.</p>
+          </div>
+
+          <!-- 난이도 선택 (3D 패널) -->
+          <div class="cyber-panel">
+            <h3>🛸 탐사 난이도 선택</h3>
+            <div class="diff-3d-group">
+              <button class="diff-3d-btn active" data-diff="easy">
+                <span class="diff-icon">🌱</span>
+                <div class="diff-meta">
+                  <span class="diff-lbl">초기 궤도 (쉬움)</span>
+                  <span class="diff-info">구구단이 순서대로 나옵니다.</span>
+                </div>
+              </button>
+              <button class="diff-3d-btn" data-diff="normal">
+                <span class="diff-icon">🪐</span>
+                <div class="diff-meta">
+                  <span class="diff-lbl">소행성대 (보통)</span>
+                  <span class="diff-info">구구단이 랜덤으로 출제됩니다.</span>
+                </div>
+              </button>
+              <button class="diff-3d-btn" data-diff="hard">
+                <span class="diff-icon">☄️</span>
+                <div class="diff-meta">
+                  <span class="diff-lbl">블랙홀 (어려움)</span>
+                  <span class="diff-info">빈칸을 채우는 특수 퀴즈!</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 퀴즈 범위 선택 -->
+          <div class="cyber-panel">
+            <h3>🎯 레이저 주파수 대역 (출제 단)</h3>
+            <div class="range-grid-3d" id="quizRangeContainer">
+              <!-- JS로 체크박스 생성 -->
+            </div>
+            <div class="range-controls-3d">
+              <button type="button" id="selectAllRange" class="cyber-mini-btn">전체 가동</button>
+              <button type="button" id="deselectAllRange" class="cyber-mini-btn">가동 중지</button>
+            </div>
+          </div>
+
+          <button id="startQuizBtn" class="launch-btn-3d">미션 개시! 🚀</button>
+        </div>
+
+        <!-- 퀴즈 진행 화면 -->
+        <div id="quizPlayScreen" class="quiz-screen">
+          <div class="cockpit-status-bar">
+            <!-- 진척도 게이지 -->
+            <div class="gauge-container">
+              <div class="gauge-labels">
+                <span>미션 진행률</span>
+                <span class="gauge-percent">문제 <span id="currentQuestionNum">1</span> / 10</span>
+              </div>
+              <div class="cyber-gauge">
+                <div id="progressBarFill" class="cyber-gauge-fill" style="width: 10%;"></div>
+              </div>
+            </div>
+            
+            <!-- 목숨 표시 게이지 -->
+            <div class="hearts-indicator">
+              <span class="hearts-lbl">에너지 실드</span>
+              <div class="hearts-row" id="shieldHearts">
+                ⚡️⚡️⚡️
+              </div>
+            </div>
+
+            <!-- 스코어 -->
+            <div class="score-cyber-box">
+              <span class="score-lbl">배틀 점수</span>
+              <span class="score-val" id="liveScore">0000</span>
+            </div>
+          </div>
+
+          <!-- 메인 문제 스크린 (홀로그램 디스플레이) -->
+          <div class="hologram-quiz-display">
+            <div class="corner-laser top-left"></div>
+            <div class="corner-laser top-right"></div>
+            <div class="corner-laser bottom-left"></div>
+            <div class="corner-laser bottom-right"></div>
+            <div class="quiz-scanner"></div>
+            
+            <div class="quiz-equation" id="questionText">
+              <!-- 예: 3 × 4 = ? -->
+            </div>
+          </div>
+
+          <!-- 3D 보기 버튼들 -->
+          <div class="options-grid-3d" id="quizOptionsGrid">
+            <!-- 4개의 버튼이 JS로 동적 생성 -->
+          </div>
+
+          <!-- 피드백 메시지 -->
+          <div id="quizFeedback" class="quiz-feedback-neon">
+            <!-- 피드백 공간 -->
+          </div>
+        </div>
+
+        <!-- 퀴즈 결과 화면 -->
+        <div id="quizResultScreen" class="quiz-screen">
+          <div class="cyber-result-panel">
+            <div class="result-badge-anim">
+              <span class="badge-glow-circle"></span>
+              <span class="result-badge-emoji" id="resultEmoji">🏆</span>
+            </div>
+            
+            <h2 id="resultTitle">미션 성공! 구구단 사령관!</h2>
+            
+            <div class="result-stats-board">
+              <div class="stat-box">
+                <span class="stat-label">격퇴한 적</span>
+                <span class="stat-value"><strong id="correctAnswersCount">10</strong> 마리</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">최종 스코어</span>
+                <span class="stat-value"><strong id="finalScore">1000</strong> 점</span>
+              </div>
+            </div>
+            
+            <!-- 칭찬 스티커 획득 애니메이션 -->
+            <div class="space-sticker-reward">
+              <h3>🎁 미션 포상 훈장 수여 🎁</h3>
+              <div class="sticker-shelf" id="stickerContainer">
+                <!-- 훈장 스티커들 -->
+              </div>
+            </div>
+
+            <div class="result-actions-3d">
+              <button id="retryQuizBtn" class="launch-btn-3d">행성 재탐사 🔄</button>
+              <button id="backToStartBtn" class="cyber-btn-glow">
+                <span class="cyber-btn-text">기지 귀환 🏠</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 워프 매트릭스 (Grid Section) -->
+      <section id="grid" class="tab-content">
+        <div class="tab-heading">
+          <h2>워프 코디네이트 매트릭스</h2>
+          <p>좌표 셀을 선택하면 고농도 구구단 에너지를 발산하며 음성 조절기가 작동합니다.</p>
+        </div>
+
+        <div class="matrix-wrapper">
+          <div class="matrix-glow-overlay"></div>
+          <table class="warp-matrix-table" id="gugudanTable">
+            <thead>
+              <tr>
+                <th class="matrix-corner">🌌</th>
+                <th>2단</th>
+                <th>3단</th>
+                <th>4단</th>
+                <th>5단</th>
+                <th>6단</th>
+                <th>7단</th>
+                <th>8단</th>
+                <th>9단</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- 1부터 9까지 곱해지는 숫자로 가로 행 생성 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="cockpit-footer">
+      <p>SYS.STATUS: ONLINE | © 2026 우주 구구단 원정대 사령부 🛸</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
